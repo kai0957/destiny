@@ -35,6 +35,20 @@
       overflow-x: hidden;
     }
 
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--cyber-cyan);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     .font-serif-tc {
       font-family: 'Noto Serif TC', serif;
     }
@@ -175,13 +189,13 @@
               CYBER-ASTRO ENGINE v3.2
             </span>
           </div>
-          <p class="text-[11px] text-[#94a3b8]">賽博新東方術數排盤矩陣 · 1900–2050 曆法實算 · 八大門類全離線</p>
+          <p class="text-[11px] text-[#94a3b8]">賽博新東方術數排盤矩陣 · 1900–2050 曆法實算 · 版面樣式與字型需網路</p>
         </div>
       </div>
 
       <button onclick="downloadOfflineHTML()" class="px-3 py-1.5 rounded-lg bg-[#131c33] hover:bg-[#1e293b] border border-[#f59e0b]/55 text-[#fbbf24] text-xs font-medium flex items-center gap-1.5 transition cursor-pointer">
         <span>💾</span>
-        <span>下載離線網頁 (.html)</span>
+        <span>下載 HTML 備份</span>
       </button>
     </div>
   </header>
@@ -199,9 +213,14 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
         <div class="sm:col-span-3">
-          <label for="birthDate" class="block text-xs text-[#94a3b8] mb-1">國曆（陽曆）出生日期</label>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="birthDate" class="block text-xs text-[#94a3b8]">國曆（陽曆）出生日期</label>
+            <span class="px-1.5 py-0.5 rounded bg-[#f59e0b]/10 border border-[#f59e0b]/35 text-[10px] text-[#fbbf24]">示範資料</span>
+          </div>
           <input type="date" id="birthDate" value="1999-11-09" min="1900-01-31" max="2050-12-31"
+            aria-describedby="birthDateHint"
             class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
+          <p id="birthDateHint" class="mt-1 text-[10px] leading-relaxed text-[#94a3b8]">目前預填 1999/11/09 僅供示範，請改成要排盤的出生日期。</p>
         </div>
 
         <div class="sm:col-span-4">
@@ -643,6 +662,7 @@
             <p class="text-xs text-[#94a3b8]">內建 22 張大阿爾克那＋56 張小阿爾克那（權杖、聖杯、寶劍、錢幣），支援洗牌抽牌</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <label for="tarotSpreadSelect" class="sr-only">塔羅牌陣</label>
             <select id="tarotSpreadSelect" class="bg-[#06080f] border border-[#1e293b] rounded-lg px-2.5 py-1.5 text-xs text-[#f1f5f9] outline-none">
               <option value="1">單張每日指引牌陣 (1張)</option>
               <option value="3" selected>時間之流：過去·現在·未來 (3張)</option>
@@ -654,7 +674,8 @@
           </div>
         </div>
 
-        <div class="w-full">
+        <div class="w-full space-y-1">
+          <label for="tarotQuestionInput" class="block text-xs text-[#94a3b8]">想問的事情（選填）</label>
           <input type="text" id="tarotQuestionInput" placeholder="在此輸入你想占卜的問題（例如：近期事業轉職方向、這段關係的發展...）"
             class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
         </div>
@@ -701,6 +722,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
           <div class="sm:col-span-4">
+            <label for="buddhismTopicSelect" class="sr-only">佛學經典主題</label>
             <select id="buddhismTopicSelect" onchange="drawBuddhistScripture()" class="w-full bg-[#06080f] border border-[#1e293b] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none">
               <option value="all">隨緣相應（全藏隨機契機）</option>
               <option value="attachment">破除執著與煩惱（般若空性）</option>
@@ -710,6 +732,7 @@
             </select>
           </div>
           <div class="sm:col-span-8">
+            <label for="buddhismQuestionInput" class="block text-xs text-[#94a3b8] mb-1">心中所惑（選填）</label>
             <input type="text" id="buddhismQuestionInput" placeholder="可選填心中所惑（例如：面對變動感到焦慮，如何安住其心？）"
               class="w-full bg-[#06080f] border border-[#1e293b] focus:border-[#38bdf8] rounded-lg px-3 py-2 text-xs sm:text-sm text-[#f1f5f9] outline-none" />
           </div>
